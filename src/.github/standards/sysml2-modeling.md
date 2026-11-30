@@ -65,7 +65,7 @@ so no single alias name would generalize. Agents discover the system(s) present 
 Always pass the full set of `.sysml` files to every `sysml2tools` invocation as a quoted
 glob (e.g. `'docs/sysml2/**/*.sysml'`) — a reference only resolves when the file declaring its
 target is loaded. For commands, options, and output formats, run `dotnet sysml2tools help`
-(SysML2Tools 0.3.0-beta.7+; topics: `commands/lint`, `commands/render`, `commands/query`,
+(topics: `commands/lint`, `commands/render`, `commands/query`,
 `model-queries`, `views`, `workspaces`, `troubleshooting`).
 
 ## Package Structure
@@ -382,7 +382,7 @@ also embed that subsystem's focused dependency view(s) alongside the query outpu
 - The CI design-document job renders the views (see the render command above) before running Pandoc, so generated SVGs
   exist before HTML generation.
 - Add `sysml2tools` to `.config/dotnet-tools.json` (`demaconsulting.sysml2tools.tool`, minimum
-  version 0.3.0-beta.6; 0.3.0-beta.7 adds `sysml2tools help`) and to `.versionmark.yaml`'s captured tool list.
+  version 0.3.0-beta.7) and to `.versionmark.yaml`'s captured tool list.
 
 ## Fallback
 

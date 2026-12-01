@@ -177,12 +177,12 @@ Full `build.ps1 -All` and `lint.ps1 -All` runs can take many minutes: run them o
 
 # Right-Sized Work (ALL Agents)
 
-Work in steps, one pull request each. A step is one coherent capability that can be tried, reviewed and accepted on
-its own (never a layer, a file, or a chore), built and verified in one agent pass: typically a few hundred to a few
-thousand changed lines including tests and docs, and at most one subsystem of new design. Merge steps whose process
-(planning, gates, review) outlasts their work or that are not usable alone; split only steps too big for one pass or
-mixing independent capabilities. A YAML linter is 2-4 steps (parser + rule engine + first rules + CLI; remaining
-rules; fix/format mode; config compatibility and docs), not 20; a multi-user GUI operating system is dozens.
+Work in steps, one pull request each unless the user combines them. A step is one coherent capability that can be tried,
+reviewed and accepted alone (never a layer, file, or chore), built and verified in one agent pass: typically a few
+hundred to a few thousand changed lines including tests and docs; at most one subsystem of new design. Merge steps
+whose process (planning, gates, review) outlasts their work or that are not usable alone; split only steps too big for
+one pass or mixing independent capabilities. A YAML linter is 2-4 steps (parser + rule engine + first rules + CLI;
+remaining rules; fix/format mode; config compatibility and docs), not 20; a multi-user GUI operating system is dozens.
 
 # Protected Configuration Files
 

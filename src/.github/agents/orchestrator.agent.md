@@ -64,10 +64,8 @@ the fixes changed files, and report any remaining findings rather than looping.
 
 # Pull Requests (MANDATORY)
 
-Each pull request delivers one step (see *Right-Sized Work* in `AGENTS.md`).
-
-- Before work spanning more than one step, propose the steps and let the user decide; the user may split or
-  combine them.
+- Before work spanning more than one step (*Right-Sized Work* in `AGENTS.md`), propose the steps and let the
+  user decide.
 - Review fixes, lint fixes, and follow-ups go into the open pull request they belong to, not a new one.
 - Sub-agents work on the agreed branch, commit locally, and never push or open pull requests; you decide when
   it is complete.

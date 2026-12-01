@@ -80,8 +80,9 @@ and the coding standards in `.github/standards/`.
 After extracting the files, open `AGENTS.md` and update the following
 template placeholders with values specific to the target repository:
 
-- **Project Overview** - replace the `TODO` values for `name`, `description`,
-  `languages`, and `technologies`
+- **Project Overview** - replace the `TODO` values for `project-name`, `organization`,
+  `project-tagline`, `description`, `languages`, `technologies`, `packages`, `dotnet`,
+  `tests`, and `naming`
 - **Project Structure** - replace `{project}` and `{test-project}` with the
   actual source and test project folder names
 

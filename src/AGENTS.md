@@ -11,6 +11,10 @@
 - **description**: TODO — full project description, may be multiple sentences
 - **languages**: TODO — programming languages used (e.g., `C#`, `C++`)
 - **technologies**: TODO — key technologies and frameworks (e.g., `.NET`, `CMake`)
+- **packages**: TODO — NuGet IDs and tool commands, or `none` (e.g., `DemaConsulting.ReqStream` → `reqstream`)
+- **dotnet**: TODO — target frameworks and minimum .NET for users (e.g., `net10.0;net11.0`, .NET 10 or later)
+- **tests**: TODO — framework, platform, test files (e.g., `xUnit v3`, `Microsoft.Testing.Platform`, `CliTests.cs`)
+- **naming**: TODO — ID and test names (e.g., `ReqStream-{Subsystem}-{Feature}`; `{Class}_{Method}_{Scenario}_{Result}`)
 
 # Project Structure
 

@@ -19,10 +19,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - name: Setup dotnet
+        uses: actions/setup-dotnet@v4
         with:
-          python-version: '3.x'
+          dotnet-version: 10.x
 
       - name: Run linters
         shell: pwsh

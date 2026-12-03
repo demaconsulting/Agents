@@ -4,14 +4,14 @@
 #   Applies the available auto-fixers with progress output. A fixer run always exits 0.
 #   Run this after making changes to automatically handle formatting
 #   so agents and developers do not need to respond to lint output.
-#   Handles: LintMark (markdown), yamlfix, YAML line endings, dotnet format (when a solution exists).
+#   Handles: YamlLint (YAML), LintMark (markdown), dotnet format (when a solution exists).
 #
 # USAGE:
 #   pwsh ./fix.ps1 -Help                      Print the usage text and exit 0
 #   pwsh ./fix.ps1 -All                       All fixers
 #   pwsh ./fix.ps1 -Changed [-Base <ref>]     Only the fixers for the file types changed since <ref>
 #                                             (default origin/main, else main) plus uncommitted changes
-#   pwsh ./fix.ps1 -Check lintmark,yamlfix    Only the named fixers, in full; combine with -Changed to
+#   pwsh ./fix.ps1 -Check lintmark,yamllint   Only the named fixers, in full; combine with -Changed to
 #                                             limit them to changed inputs
 #   Add -DryRun to any scope to print which fixers would run without running them.
 #   With no arguments the usage text is printed and the script exits 1 (a scope must be chosen).
@@ -63,7 +63,7 @@ Import-Module (Join-Path $PSScriptRoot 'src/scripts/ProjectScripts.psm1') -Force
 # ==============================================================================
 
 $fixers = [ordered]@{
-    yamlfix  = @{ Skip = 'no YAML files changed' }
+    yamllint = @{ Skip = 'no YAML files changed' }
     lintmark = @{ Skip = 'no Markdown files changed' }
     format   = @{ Skip = 'no C# or project files changed' }
 }
@@ -123,7 +123,7 @@ if ($Changed) {
         Write-Host "Running all selected fixers: the changed files could not be determined."
     } else {
         Write-Host "Changed files: $($files.Count)"
-        $inputsChanged.yamlfix = Test-AnyMatch $files '\.ya?ml$|^\.yamlfix\.toml$'
+        $inputsChanged.yamllint = Test-AnyMatch $files '\.ya?ml$|^\.config/dotnet-tools\.json$'
         $inputsChanged.lintmark = Test-AnyMatch $files '\.md$|(^|/)\.lintmark\.yaml$|(^|/)\.editorconfig$'
         $formatScope = Get-DotnetFormatScope $files
         $inputsChanged.format = $formatScope.Run
@@ -158,15 +158,16 @@ if ($DryRun) {
 # ==============================================================================
 
 # --- YAML Auto-Fix ---
-if ($run.yamlfix) {
+# YamlLint fixes in place (LF line endings) and skips the 'ignore' globs of .yamllint.yaml;
+# problems it cannot fix are reported by lint.ps1, so its output is not repeated here.
+if ($run.yamllint) {
     Write-Host "Fixing: YAML..."
-    if (Initialize-PythonVenv -Silent) {
-        yamlfix . 2>$null
-        deactivate 2>$null
+    dotnet tool restore > $null 2>&1
+    if ($LASTEXITCODE -eq 0) {
+        dotnet yamllint --fix . > $null 2>&1
     }
-    Convert-YamlLineEndings
 } else {
-    Write-Host "Fixing: YAML... skipped ($($skipReason.yamlfix))"
+    Write-Host "Fixing: YAML... skipped ($($skipReason.yamllint))"
 }
 
 # --- Markdown Auto-Fix ---

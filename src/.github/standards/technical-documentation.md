@@ -99,8 +99,9 @@ available - keep internal structure flat to avoid excessive nesting.
 - **Structured Sections**: Use consistent heading hierarchy and section organization.
 - **Specific Examples**: Include concrete examples with actual values rather than placeholders.
 - **Current Information**: Keep documentation synchronized with code changes.
-- **No Version Numbers**: Never state release versions (`1.2.3`, `v2.0.1`); they go stale. Refer to where they live
-  (`.config/dotnet-tools.json`, the project file, or the SBOM). Not version numbers:
+- **No Version Numbers**: Never state release versions (`1.2.3`, `v2.0.1`); they go stale. Cite their source
+  (`.config/dotnet-tools.json`, project file, or SBOM). Assume latest dependencies: state a minimum only if required,
+  never compatibility maps. Not version numbers:
   - Standards: `netstandard2.0`, `net10.0`, `C++20`, `C# 12`, `TLS 1.3`, `HTTP/2`
   - The `0.0.0` placeholder
 - **Traceable Content**: Link documentation to requirements and implementation where applicable.

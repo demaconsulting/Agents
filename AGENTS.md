@@ -28,7 +28,8 @@ they are packaged into a release zip for downstream consumption.
 
 # Key Configuration Files
 
-- **`.config/dotnet-tools.json`** - Local tool manifest (buildmark, versionmark, pandoc, weasyprint, textlint, lintmark)
+- **`.config/dotnet-tools.json`** - Local tool manifest (buildmark, versionmark, pandoc, weasyprint, textlint, lintmark,
+  yamllint)
 - **`.textlint.yaml`** - Spell-check configuration and technical term dictionary (TextLint)
 - **`.lintmark.yaml`** - Markdown formatting rules (LintMark)
 - **`fix.ps1`** - Applies the auto-fixers. A fixer run always exits 0. Requires a scope (`-All`, `-Changed`,

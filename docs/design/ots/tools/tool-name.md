@@ -31,7 +31,7 @@
 
 <!-- TEMPLATE-DIRECTIVE:
      Write a prose description of how this tool is used. Cover:
-     - How it is installed and pinned (e.g. .config/dotnet-tools.json, pip-requirements.txt).
+     - How it is installed and pinned (e.g. .config/dotnet-tools.json).
      - Where it is invoked (e.g. build.ps1, lint.ps1, CI workflow jobs) and with what inputs.
 
      If there is a specific sequence of steps required, use a numbered list:

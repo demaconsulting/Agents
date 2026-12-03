@@ -123,14 +123,12 @@ Agents release zip delivers it (extracted into the repository root) together wit
 ├── .lintmark.yaml                 # Markdown lint/format configuration (LintMark)
 ├── .reviewmark.yaml               # Review-set definitions (protected)
 ├── .versionmark.yaml              # Tool version tracking
-├── .yamlfix.toml                  # YAML auto-formatter configuration
-├── .yamllint.yaml                 # YAML lint rules
+├── .yamllint.yaml                 # YAML lint/fix rules (dotnet yamllint)
 ├── {ProjectName}.slnx             # C# solution file (optional)
 ├── CMakeLists.txt                 # C++ root build file (optional)
 ├── build.ps1                      # Build solution and run tests; requires a scope (-All, -Changed, -Project)
 ├── fix.ps1                        # Auto-fix formatting; requires a scope (-All, -Changed, -Check); always exits 0
 ├── lint.ps1                       # Lint checks (CI merge gate: -All); requires a scope (-All, -Changed, -Check)
-├── pip-requirements.txt           # Python yamllint/yamlfix dependencies
 ├── README.md                      # Project overview and build steps
 ├── requirements.yaml              # ReqStream root-tags and includes file
 ├── nuget.config                   # NuGet package sources (optional)

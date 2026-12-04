@@ -14,8 +14,7 @@ own help is.
 ## Prerequisites
 
 `canvasnet` is a local .NET tool (`DemaConsulting.CanvasNet.Tool`) pinned in
-`.config/dotnet-tools.json` (the tool's own repository runs its fresh build instead); add it
-to the manifest if it is missing. Run it inside the repository:
+`.config/dotnet-tools.json`; add it to the manifest if it is missing. Run it inside the repository:
 
 ```pwsh
 dotnet tool restore

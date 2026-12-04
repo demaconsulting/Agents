@@ -82,7 +82,7 @@ template placeholders with values specific to the target repository:
 
 - **Project Overview** - replace the `TODO` values for `project-name`, `organization`,
   `project-tagline`, `description`, `languages`, `technologies`, `packages`, `dotnet`,
-  `tests`, and `naming`
+  `tests`, `naming`, and `self-hosted-tool`
 - **Project Structure** - replace `{project}` and `{test-project}` with the
   actual source and test project folder names
 

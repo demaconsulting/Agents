@@ -15,6 +15,9 @@
 - **dotnet**: TODO — target frameworks and minimum .NET for users (e.g., `net10.0;net11.0`, .NET 10 or later)
 - **tests**: TODO — framework, platform, test files (e.g., `xUnit v3`, `Microsoft.Testing.Platform`, `CliTests.cs`)
 - **naming**: TODO — ID and test names (e.g., `ReqStream-{Subsystem}-{Feature}`; `{Class}_{Method}_{Scenario}_{Result}`)
+- **self-hosted-tool**: TODO — `none`, or in a tool's own repository the command that runs its fresh build (e.g.,
+  `dotnet run --project src/DemaConsulting.ReviewMark --framework net10.0 --`); there the tool is not pinned, and
+  wherever shared files say `dotnet <tool>` or that it is pinned, run this command instead
 
 # Project Structure
 
@@ -51,7 +54,8 @@ This repository follows a reference template for structure and file conventions.
 
 - **template-url**: `https://github.com/demaconsulting/Agents/raw/refs/heads/template`
 - **Repository map**: `{template-url}/repository-map.md`
-- **Template files**: `{template-url}/{file-path}` for files described in the map
+- **Template files**: `{template-url}/{file-path}` for files described in the map; `AGENTS.md`, `.github/`, and
+  `scripts/` come from the Agents release zip instead
 
 # Codebase Navigation (ALL Agents)
 
@@ -75,11 +79,8 @@ yet cover something.
 - **`requirements.yaml`** - Root requirements file with includes
 - **`docs/sysml2/`** - SysML2 architecture model; authoritative source for software structure
 - **`fix.ps1`** - Applies the auto-fixers (dotnet format, LintMark, YAML); a fixer run always exits 0.
-  Requires a scope; see `pwsh ./fix.ps1 -Help`.
-- **`build.ps1`** - Builds the solution and runs the tests. Requires a scope (`-All` is the full build);
-  see `pwsh ./build.ps1 -Help`.
-- **`lint.ps1`** - Runs the lint checks (`-All` is the CI merge gate). Requires a scope; see
-  `pwsh ./lint.ps1 -Help`.
+- **`build.ps1`** - Builds the solution and runs the tests (`-All` is the full build).
+- **`lint.ps1`** - Runs the lint checks (`-All` is the CI merge gate).
 - **`scripts/ProjectScripts.psm1`** - PowerShell module with the scoping logic the three scripts share.
   Delivered by the Agents release zip and shared verbatim across repositories: never edit it here
   (see *Project Scripts*).
@@ -165,7 +166,8 @@ Full `build.ps1 -All` and `lint.ps1 -All` runs can take many minutes: run them o
 - **Before handing back**, run the full gates your agent requires once (`build.ps1 -All`,
   `lint.ps1 -All`); re-run them only if you change files after they pass
 - **Documentation-only changes** need no build
-- Run `pwsh ./<script> -Help` for the switches of a repository; do not guess
+- Scripts and DEMA tools are self-describing: run a script with no arguments (e.g. `pwsh ./build.ps1`) for its
+  options, and `dotnet <tool> --help` / `dotnet <tool> help <topic>` before reading tool source; never guess
 - Never report a targeted check as the full gate - state which full gates ran in your report
 
 # Scope Discipline (ALL Agents Must Follow)
@@ -197,9 +199,8 @@ Modify these only when the task requires it, preserving the design intent docume
 steps, update tool versions, and add optional parameters that focus a run (for example one library in a
 multi-library repository, or headless tests without GUI automation). Two rules keep them trustworthy:
 
-- Run with no arguments, each script prints an error and its usage and exits 1 (a scope must be chosen).
-  `-All` must still do the script's full job (CI and the agents rely on that); slow or
-  environment-dependent test tiers may be opt-in switches of `build.ps1`.
+- No arguments must still print the usage and exit 1, and `-All` must still do the script's full job (CI and the
+  agents rely on that); slow or environment-dependent test tiers may be opt-in switches of `build.ps1`.
 - Never remove or weaken a check to make lint or tests pass.
 
 The shared scoping logic lives in `scripts/ProjectScripts.psm1`, delivered by the Agents release zip (extracted into the

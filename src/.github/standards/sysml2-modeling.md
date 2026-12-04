@@ -381,8 +381,8 @@ also embed that subsystem's focused dependency view(s) alongside the query outpu
   Run `dotnet sysml2tools lint --strict-unresolved 'docs/sysml2/**/*.sysml'`.
 - The CI design-document job renders the views (see the render command above) before running Pandoc, so generated SVGs
   exist before HTML generation.
-- Pin `sysml2tools` in `.config/dotnet-tools.json` (`demaconsulting.sysml2tools.tool`, minimum
-  version 0.3.0-beta.7) and add it to `.versionmark.yaml`'s captured tool list.
+- `sysml2tools` is pinned in `.config/dotnet-tools.json` (`demaconsulting.sysml2tools.tool`, minimum
+  version 0.3.0-beta.7) and listed in `.versionmark.yaml`'s captured tool list.
 
 ## Fallback
 

@@ -15,8 +15,9 @@
 - **dotnet**: TODO — target frameworks and minimum .NET for users (e.g., `net10.0;net11.0`, .NET 10 or later)
 - **tests**: TODO — framework, platform, test files (e.g., `xUnit v3`, `Microsoft.Testing.Platform`, `CliTests.cs`)
 - **naming**: TODO — ID and test names (e.g., `ReqStream-{Subsystem}-{Feature}`; `{Class}_{Method}_{Scenario}_{Result}`)
-- **self-hosted-tool**: TODO — `none`, or in a tool's own repository what runs its fresh build wherever shared
-  files say `dotnet <tool>` (e.g., `dotnet run --project src/DemaConsulting.ReviewMark --framework net10.0 --`)
+- **self-hosted-tool**: TODO — `none`, or in a tool's own repository the command that runs its fresh build (e.g.,
+  `dotnet run --project src/DemaConsulting.ReviewMark --framework net10.0 --`); there the tool is not pinned, and
+  wherever shared files say `dotnet <tool>` or that it is pinned, run this command instead
 
 # Project Structure
 

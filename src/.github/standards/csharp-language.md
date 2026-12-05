@@ -69,7 +69,3 @@ Key qualities demonstrated above:
 - [ ] Zero compiler warnings (`TreatWarningsAsErrors=true`)
 - [ ] XmlDoc documentation complete on all members (public, internal, protected, private)
 - [ ] `dotnet format` applied (run `pwsh ./fix.ps1 -Changed`)
-- [ ] Paths: `Path.Join` for known-relative pieces (never `Path.Combine`, which drops earlier segments when a later
-  one is rooted); `Path.GetFullPath(path, basePath)` (or FileScope's resolver) for user paths that may be absolute;
-  FileScope's `Scope` for access that must stay inside a root (`..` escapes `Path.Join`); never suppress or filter
-  `cs/path-combine`

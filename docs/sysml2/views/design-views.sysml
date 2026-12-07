@@ -31,7 +31,7 @@
 //      `ToolchainView : InterconnectionView` (a GeneralView renders every tool in one
 //      unreadably wide row) that exposes `OtsTools::Toolchain` with the same
 //      filter. Keep metadata defs such as SoftwareInfo out of overviews - see
-//      sysml2-modeling.md. Requires sysml2tools 0.3.0-beta.4 or later.
+//      sysml2-modeling.md. Requires sysml2tools 0.3.0 or later.
 //
 //      Each other view exposes both the container part def and its direct children
 //      (`expose X; expose X::*;`) and renders `asInterconnectionDiagram` so nested

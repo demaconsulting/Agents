@@ -21,7 +21,7 @@
       ]
     },
     "demaconsulting.canvasnet.tool": {
-      "version": "0.2.0",
+      "version": "0.2.2",
       "commands": [
         "canvasnet"
       ]

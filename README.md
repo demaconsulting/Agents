@@ -11,6 +11,7 @@ on each release:
 - **`src/AGENTS.md`** - top-level instructions loaded by every agent
 - **`src/.github/agents/`** - specialized agent prompts for specific workflows
 - **`src/.github/standards/`** - detailed coding and documentation standards
+- **`src/.github/skills/`** - tool skills (PrintMark, CanvasNet, DocDown, SysML2Tools)
 - **`src/scripts/ProjectScripts.psm1`** - shared PowerShell module behind `build.ps1`, `lint.ps1`, and `fix.ps1`
 
 See the [User Guide](docs/user_guide/introduction.md) for full documentation

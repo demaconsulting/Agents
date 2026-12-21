@@ -25,6 +25,7 @@ DEMA Agents provides:
 - **`AGENTS.md`** - top-level instructions loaded by every agent
 - **`.github/agents/`** - specialized agent prompts for specific workflows
 - **`.github/standards/`** - detailed coding and documentation standards
+- **`.github/skills/`** - tool skills (PrintMark, CanvasNet, DocDown, SysML2Tools)
 - **`scripts/ProjectScripts.psm1`** - shared PowerShell module behind `build.ps1`, `lint.ps1`, and `fix.ps1`
 
 # Installation
@@ -47,6 +48,11 @@ AGENTS.md
         quality.agent.md
         software-architect.agent.md
         template-sync.agent.md
+    skills/
+        canvasnet/SKILL.md
+        docdown/SKILL.md
+        printmark/SKILL.md
+        sysml2tools-query/SKILL.md
     standards/
         coding-principles.md
         cpp-language.md
@@ -213,13 +219,26 @@ based on the type of work being performed:
 | `design-documentation.md` | Design documentation |
 | `verification-documentation.md` | Verification design documentation |
 | `reviewmark-usage.md` | Review configuration with ReviewMark |
-| `technical-documentation.md` | Any documentation |
+| `technical-documentation.md` | Any documentation (PrintMark document collections, `printmark.yaml`, theme) |
 | `diagram-documentation.md` | Adding or changing diagrams in documentation |
 | `project-scripts.md` | Running or changing `build.ps1`, `lint.ps1`, `fix.ps1`, or `scripts/` |
+
+# Available Skills
+
+Skills in `.github/skills/` teach an agent how to use a tool. An agent loads a skill when the task matches it:
+
+| Skill | Purpose |
+| --- | --- |
+| `printmark` | Write, restyle, and fix PDF documents built with PrintMark (projects, themes, PM diagnostics) |
+| `canvasnet` | Create and verify SVG, Mermaid, and Vega-Lite figures, and prepare formats PrintMark cannot embed yet |
+| `docdown` | Read PDF and Microsoft Office documents as Markdown and images |
+| `sysml2tools-query` | Query the SysML2 architecture model before reading source code |
 
 # Continuous Compliance
 
 DEMA Agents follows the
 [Continuous Compliance](https://github.com/demaconsulting/ContinuousCompliance)
 methodology. Each release ships with a generated Build Notes PDF and User Guide
-PDF, providing a traceable record of changes and usage documentation.
+PDF, providing a traceable record of changes and usage documentation. The PDFs are compiled directly from
+Markdown by [PrintMark](https://github.com/demaconsulting/PrintMark) into tagged PDF/UA and PDF/A-3u files,
+using the shared DEMA house theme in `docs/theme/dema.theme.yaml`.

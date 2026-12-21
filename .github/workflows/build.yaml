@@ -58,7 +58,7 @@ jobs:
         run: >
           dotnet versionmark --capture --job-id "build-docs"
           --output "artifacts/versionmark-build-docs.json" --
-          dotnet git pandoc weasyprint buildmark versionmark textlint lintmark
+          dotnet git printmark buildmark versionmark textlint lintmark
 
       - name: Create documents output directory
         shell: bash
@@ -82,6 +82,12 @@ jobs:
           --validate
           --results artifacts/versionmark-self-validation.trx
 
+      - name: Run PrintMark self-validation
+        run: >
+          dotnet printmark
+          --validate
+          --results artifacts/printmark-self-validation.trx
+
       - name: Generate Build Notes with BuildMark
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -99,21 +105,17 @@ jobs:
           --report-depth 1
           -- "artifacts/**/versionmark-*.json"
 
-      - name: Generate Build Notes HTML with Pandoc
+      - name: Generate Build Notes PDF with PrintMark
+        env:
+          VERSION: ${{ inputs.version }}
         shell: bash
         run: >
-          dotnet pandoc
-          --defaults docs/build_notes/definition.yaml
-          --metadata version="${{ inputs.version }}"
-          --metadata date="$(date +'%Y-%m-%d')"
-          --output docs/build_notes/generated/build_notes.html
-
-      - name: Generate Build Notes PDF with WeasyPrint
-        run: >
-          dotnet weasyprint
-          --pdf-variant pdf/a-3u
-          docs/build_notes/generated/build_notes.html
-          "docs/generated/DEMA Agents Build Notes.pdf"
+          dotnet printmark
+          --project docs/build_notes/printmark.yaml
+          --strict
+          --meta version="$VERSION"
+          --meta date="$(date +'%Y-%m-%d')"
+          --output "docs/generated/DEMA Agents Build Notes.pdf"
 
       - name: Copy Build Notes report to docs/generated
         shell: bash
@@ -121,25 +123,17 @@ jobs:
 
       # === COMPILE USER GUIDE ===
 
-      - name: Create user guide output directory
-        shell: bash
-        run: mkdir -p docs/user_guide/generated
-
-      - name: Generate User Guide HTML with Pandoc
+      - name: Generate User Guide PDF with PrintMark
+        env:
+          VERSION: ${{ inputs.version }}
         shell: bash
         run: >
-          dotnet pandoc
-          --defaults docs/user_guide/definition.yaml
-          --metadata version="${{ inputs.version }}"
-          --metadata date="$(date +'%Y-%m-%d')"
-          --output docs/user_guide/generated/user_guide.html
-
-      - name: Generate User Guide PDF with WeasyPrint
-        run: >
-          dotnet weasyprint
-          --pdf-variant pdf/a-3u
-          docs/user_guide/generated/user_guide.html
-          "docs/generated/DEMA Agents User Guide.pdf"
+          dotnet printmark
+          --project docs/user_guide/printmark.yaml
+          --strict
+          --meta version="$VERSION"
+          --meta date="$(date +'%Y-%m-%d')"
+          --output "docs/generated/DEMA Agents User Guide.pdf"
 
       # === UPLOAD ARTIFACTS ===
 

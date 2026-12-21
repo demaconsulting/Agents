@@ -6,7 +6,7 @@
      References. Do not add installation steps, CLI reference, usage examples, FAQ,
      troubleshooting, or any other substantive guide content here. All such content
      belongs in separate topic files (installation.md, usage.md, faq.md, etc.) listed
-     in definition.yaml. When Recreating from an old file that has extra content beyond
+     in printmark.yaml. When Recreating from an old file that has extra content beyond
      these three sections, migrate that content to topic files — never discard it. -->
 
 This guide describes how to install, configure, and use {ProjectName}.

@@ -29,6 +29,8 @@ words:
   - ncipollo
   - nestings
   - netstandard
+  - pdfa
+  - printmark
   - Sensmetry
   - Setext
   - shopt
@@ -36,6 +38,7 @@ words:
   - thirdparty
   - unidirectionality
   - venv
+  - Visio
   - Werror
   - Wextra
   - yamlfix

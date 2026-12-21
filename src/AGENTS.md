@@ -35,6 +35,7 @@
 │   ├── requirements_report/
 │   ├── reqstream/
 │   ├── sysml2/
+│   ├── theme/
 │   ├── user_guide/
 │   └── verification/
 ├── src/
@@ -103,6 +104,8 @@ Before any work, read and apply the relevant standards from `.github/standards/`
 - **Any documentation**: `technical-documentation.md`
 - **Diagrams in documentation**: `diagram-documentation.md` (and the `canvasnet` skill for tooling)
 - **Reading PDF or Office documents**: the `docdown` skill
+- **Producing or restyling PDF documents** (`printmark.yaml`, themes, cover, TOC, PM diagnostics): the `printmark` skill
+  (and `technical-documentation.md` for the document structure)
 - **Project scripts** (changing `build.ps1`, `lint.ps1`, `fix.ps1`, or `scripts/`): `project-scripts.md`
 
 Load only the standards your task needs.

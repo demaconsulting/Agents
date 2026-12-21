@@ -3,12 +3,13 @@
 ```text
 ├── docs/
 │   ├── build_notes/
-│   ├── template/
+│   ├── theme/
 │   └── user_guide/
 └── src/
     ├── AGENTS.md
     ├── .github/
     │   ├── agents/
+    │   ├── skills/
     │   └── standards/
     └── scripts/
 ```
@@ -22,14 +23,15 @@ they are packaged into a release zip for downstream consumption.
 - **`src/AGENTS.md`** - distributable top-level agent instructions
 - **`src/.github/agents/`** - distributable specialized agent prompts
 - **`src/.github/standards/`** - distributable coding and documentation standards
+- **`src/.github/skills/`** - distributable tool skills (PrintMark, CanvasNet, DocDown, SysML2Tools)
 - **`src/scripts/ProjectScripts.psm1`** - distributable shared module behind `build.ps1`, `lint.ps1`, and
   `fix.ps1` (extracted to `scripts/ProjectScripts.psm1` downstream; keep it byte-identical to the copy in the
   other DEMA repositories)
 
 # Key Configuration Files
 
-- **`.config/dotnet-tools.json`** - Local tool manifest (buildmark, versionmark, pandoc, weasyprint, textlint, lintmark,
-  yamllint)
+- **`.config/dotnet-tools.json`** - Local tool manifest (buildmark, versionmark, printmark, canvasnet, textlint,
+  lintmark, yamllint)
 - **`.textlint.yaml`** - Spell-check configuration and technical term dictionary (TextLint)
 - **`.lintmark.yaml`** - Markdown formatting rules (LintMark)
 - **`fix.ps1`** - Applies the auto-fixers. A fixer run always exits 0. Requires a scope (`-All`, `-Changed`,
@@ -58,10 +60,11 @@ defined in `src/AGENTS.md`.
 
 # Documentation
 
-- **`docs/build_notes/`** - Build notes source (introduction.md, title.txt, definition.yaml).
+- **`docs/build_notes/`** - Build notes source (introduction.md, title.txt, printmark.yaml).
   Generated content is written to `docs/build_notes/generated/` at CI time by BuildMark.
-- **`docs/user_guide/`** - User guide source (introduction.md, title.txt, definition.yaml).
-- **`docs/template/`** - Shared Pandoc HTML template used by all document sections.
+- **`docs/user_guide/`** - User guide source (introduction.md, title.txt, printmark.yaml).
+- **`docs/theme/`** - Shared DEMA house theme (`dema.theme.yaml`) used by all document collections.
+- **`docs/generated/`** - The compiled PDFs (built by PrintMark at CI time; never committed).
 
 # Formatting (After Making Changes)
 

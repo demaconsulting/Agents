@@ -3,7 +3,7 @@
 <!-- TEMPLATE-DIRECTIVE:
      Replace {ToolName} with the OTS tool name. Heading depth ## - OTS tools sit at the same
      level as runtime OTS items. This file is OPTIONAL for OTS tools - remove it (and its
-     entries in definition.yaml, .reviewmark.yaml, and the tool's SoftwareInfo designFiles)
+     entries in printmark.yaml, .reviewmark.yaml, and the tool's SoftwareInfo designFiles)
      if the tool needs no usage design. -->
 
 <!-- All sections below are MANDATORY. If a section does not apply, write

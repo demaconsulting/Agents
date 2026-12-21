@@ -1,0 +1,28 @@
+---
+# <!-- TEMPLATE-DIRECTIVE:
+#      Add all verification files in reading order, mirroring the design printmark.yaml. -->
+# {ProjectName} Verification Design Document, built by PrintMark
+printmark: 1
+language: en-US
+theme: [../theme/dema.theme.yaml]
+heading-numbers: {enabled: true, depth: 3}
+pdfa: a3u
+parts:
+  - {id: cover, kind: cover, template: cover}
+  - {id: contents, kind: toc, title: Contents, depth: 3, start: next}
+  - id: verification
+    start: next
+    files:
+      - title.txt
+      - introduction.md
+      - system-name.md
+      - system-name/subsystem-name.md
+      # <!-- TEMPLATE-DIRECTIVE:
+      #      List the units under a subsystem here as system-name/subsystem-name/unit-name.md
+      #      (PrintMark --strict fails on a listed file that does not exist). -->
+      - system-name/unit-name.md
+      - ots.md
+      - ots/ots-name.md
+      - ots/tools/tool-name.md
+      - shared.md
+      - shared/package-name.md

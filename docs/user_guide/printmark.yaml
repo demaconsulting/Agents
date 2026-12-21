@@ -1,0 +1,35 @@
+---
+# {ProjectName} User Guide, built by PrintMark
+printmark: 1
+language: en-US
+theme: [../theme/dema.theme.yaml]
+resource-path: [../images]
+heading-numbers: {enabled: true, depth: 3}
+pdfa: a3u
+parts:
+  - {id: cover, kind: cover, template: cover}
+  - {id: contents, kind: toc, title: Contents, depth: 3, start: next}
+  - id: guide
+    start: next
+    files:
+      - title.txt
+      - introduction.md
+      # <!-- TEMPLATE-DIRECTIVE:
+      #      This user guide is a multi-file PrintMark collection. introduction.md covers only
+      #      Purpose, Scope, and References. All substantive guide content belongs in
+      #      separate topic files listed here in reading order.
+      #
+      #      When Recreating: if the old file contains content beyond Purpose/Scope/References
+      #      (e.g. installation steps, CLI options, usage examples, FAQ, troubleshooting),
+      #      you MUST migrate that content to section files here — do NOT discard it.
+      #      Discarding guide content is never acceptable.
+      #
+      #      Create the topic files that match the content. Common examples:
+      #       - installation.md   (prerequisites, install, update)
+      #       - usage.md          (getting started, CLI options, examples)
+      #       - faq.md            (FAQ, troubleshooting, support)
+      #
+      #      Replace this comment with the actual list of files you create, e.g.:
+      #       - installation.md
+      #       - usage.md
+      #       - faq.md -->

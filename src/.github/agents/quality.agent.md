@@ -57,10 +57,6 @@ Priority-ordered list of issues that MUST be resolved for the next retry:
    - File: {path:line}
    - Action: {specific fix instruction}
 
-## Note Candidates (only when any)
-
-Facts that qualify for `AGENT-NOTES.md` per `agent-notes.md`, in its entry format, for the caller to record.
-
 ## Evaluation Scope
 
 - **Evaluated**: {List sections assessed and why}

@@ -73,9 +73,6 @@ information only the user can provide.
 For full planning details (assumptions, risks, feasibility), read the planning
 report file referenced in the planning agent's response.
 
-Record the quality agent's Note Candidates that still qualify in `AGENT-NOTES.md`, per `agent-notes.md` (the
-developer records its own).
-
 Generate the completion report using the template below, then save it to
 `.agent-logs/{agent-name}-{subject}-{unique-id}.md` per the AGENTS.md reporting
 requirements, and return the summary to the caller.
@@ -108,7 +105,6 @@ requirements, and return the summary to the caller.
 - **Implementation Success**: {Overall completion status}
 - **Quality Compliance**: {Final quality validation status}
 - **Issues Resolved**: {Problems encountered and resolution attempts}
-- **Agent Notes**: {`AGENT-NOTES.md` entries added, changed, or removed by this agent or the developer, or "None"}
 
 ## Unknowns (only when Result is INCOMPLETE)
 

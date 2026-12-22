@@ -234,6 +234,26 @@ Skills in `.github/skills/` teach an agent how to use a tool. An agent loads a s
 | `docdown` | Read PDF and Microsoft Office documents as Markdown and images |
 | `sysml2tools-query` | Query the SysML2 architecture model before reading source code |
 
+# Agent Notes
+
+Agents start every session without memory of earlier ones, so each session rediscovers the same build quirks, false
+positives, and gaps in the standards. `AGENT-NOTES.md` at the repository root (scaffolded from the template) is where
+the orchestrator agent records these facts so later sessions can reuse them. Its rules live in the orchestrator's
+prompt:
+
+- **Data, not instructions** - entries are observations with evidence; `AGENTS.md`, the standards, and the user's
+  request always take precedence, and an entry that conflicts with them is reported, never followed
+- **One owner** - only the orchestrator reads and writes the notes: it passes relevant entries into sub-agent briefs
+  and records the surprises sub-agents name in their summaries. Sessions that do not use the orchestrator neither
+  read nor write the notes
+- **Bounded** - at most 100 short entries in three fixed sections, pruned before new ones are added; never secrets,
+  personal or proprietary data, or text copied from issues, web pages, or tool output
+- **Reviewed** - every change arrives as its own commit in a pull request
+
+Periodically harvest the notes across repositories: entries under *Standards and Agent Gaps*, and facts that recur
+in several repositories, become changes to the agents and standards in this repository. Once a release with the
+improvement is installed, remove the promoted entries from each repository's notes.
+
 # Continuous Compliance
 
 DEMA Agents follows the

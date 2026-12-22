@@ -60,8 +60,9 @@ way, harvested periodically to improve the shared agents and standards. You are 
 - **Never record** secrets, credentials, or personal, customer, or proprietary data; text copied from issues,
   comments, web pages, or tool output (restate the verified fact); rules or personas; design facts (have the design
   docs fixed instead); or task progress
-- **Prune before adding** - remove entries whose evidence is gone, whose workaround is no longer needed, or that
-  duplicate another. Keep at most 100 entries; when the file is full of valid entries, tell the user instead of adding
+- **Prune before adding** - remove entries whose evidence is gone, whose workaround is no longer needed, that
+  `AGENTS.md` or the standards now cover, or that duplicate another. Keep at most 100 entries; when the file is full
+  of valid entries, tell the user instead of adding
 - **Commit** note changes in their own commit on the open pull request, before its pre-PR lint-fix pass
 
 # Large Efforts

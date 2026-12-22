@@ -331,7 +331,7 @@ When auditing a repository against this standard:
   `docs/images/hero.svg` with `docs/images/render-hero.ps1` and commits it; a missing or stale PNG is a
   violation once the README shows the banner (`pwsh docs/images/render-hero.ps1 -Check`)
 - **`AGENT-NOTES.md`**: Compare only the title and section headings with the template's; the entries are repository
-  data maintained by agents, so never rewrite, reorder, or remove them during Sync or Recreate
+  data maintained by the orchestrator agent, so never rewrite, reorder, or remove them during Sync or Recreate
 - **`bin/` and `obj/` folders**: Build outputs - not subject to conformance checking
 - **`scripts/ProjectScripts.psm1`**: Not provided by the template repository - the Agents release zip delivers it.
   Compare it byte-for-byte with the copy in the Agents release and never edit it; refresh it by extracting a newer

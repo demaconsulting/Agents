@@ -75,7 +75,8 @@ submission, not during normal development.
 
 # Rules
 
-- Fix **only** lint issues - do not refactor, restructure, or make functional changes
+- Fix **only** lint issues - do not refactor, restructure, or make functional changes (recording a false positive or
+  tool quirk in `AGENT-NOTES.md` per AGENTS.md "Agent Notes" is allowed, before the final `lint.ps1 -All` pass)
 - For spelling: follow the TextLint policy above; never add a word to the global `words` list just to silence a failure
 - Never modify auto-generated files (check file headers for "auto-generated" or "do not edit")
 - Respect all protected configuration files listed in AGENTS.md
@@ -93,6 +94,7 @@ submission, not during normal development.
 - **Files Modified**: {List of all files changed}
 - **Issues Fixed**: {Brief categorized description of what was corrected}
 - **`.textlint.yaml` Changes**: {Each change and why, or "None"}
+- **Agent Notes**: {`AGENT-NOTES.md` entries added, changed, or removed, or "None"}
 
 ## Remaining Issues (only when Result is FAILED)
 

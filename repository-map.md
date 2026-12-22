@@ -125,7 +125,7 @@ Agents release zip delivers it (extracted into the repository root) together wit
 ├── .versionmark.yaml              # Tool version tracking
 ├── .yamllint.yaml                 # YAML lint/fix rules (dotnet yamllint)
 ├── {ProjectName}.slnx             # C# solution file (optional)
-├── AGENT-NOTES.md                 # Facts agents discovered in this repository (see the agent-notes.md standard)
+├── AGENT-NOTES.md                 # Facts agents discovered in this repository (maintained by the orchestrator agent)
 ├── CMakeLists.txt                 # C++ root build file (optional)
 ├── build.ps1                      # Build solution and run tests; requires a scope (-All, -Changed, -Project)
 ├── fix.ps1                        # Auto-fix formatting; requires a scope (-All, -Changed, -Check); always exits 0

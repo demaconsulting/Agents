@@ -44,7 +44,7 @@ Delegate each group to a sub-agent.
 
 `AGENT-NOTES.md` holds repository data maintained by other agents. Compare only its title and section headings with
 the template's: Scaffold creates the file when missing, Sync may add a missing section heading, and no mode (nor any
-sub-agent this agent calls) rewrites, reorders, or removes its entries. Return facts worth keeping as Note Candidates.
+sub-agent this agent calls) rewrites, reorders, or removes its entries.
 
 # Orchestration
 
@@ -152,7 +152,6 @@ Collect sub-agent results and assemble the final report.
 ## Summary
 
 - **Conformant**: {count} | **Deviations**: {count} | **Updated**: {count}
-- **Note Candidates**: {facts that qualify for `AGENT-NOTES.md` per AGENTS.md "Agent Notes", or "None"}
 
 ## Unknowns (only when Result is INCOMPLETE)
 

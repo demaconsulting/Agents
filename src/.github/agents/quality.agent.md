@@ -59,7 +59,7 @@ Priority-ordered list of issues that MUST be resolved for the next retry:
 
 ## Note Candidates (only when any)
 
-Facts that qualify for `AGENT-NOTES.md` per AGENTS.md "Agent Notes", in its entry format, for the caller to record.
+Facts that qualify for `AGENT-NOTES.md` per `agent-notes.md`, in its entry format, for the caller to record.
 
 ## Evaluation Scope
 

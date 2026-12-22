@@ -54,6 +54,7 @@ AGENTS.md
         printmark/SKILL.md
         sysml2tools-query/SKILL.md
     standards/
+        agent-notes.md
         coding-principles.md
         cpp-language.md
         cpp-testing.md
@@ -207,6 +208,7 @@ based on the type of work being performed:
 
 | Standards file | When to load |
 | --- | --- |
+| `agent-notes.md` | Adding, changing, or pruning `AGENT-NOTES.md` entries |
 | `coding-principles.md` | Any source code changes |
 | `cpp-language.md` | C++ source code |
 | `cpp-testing.md` | C++ tests |
@@ -238,12 +240,13 @@ Skills in `.github/skills/` teach an agent how to use a tool. An agent loads a s
 
 Agents start every session without memory of earlier ones, so each session rediscovers the same build quirks, false
 positives, and gaps in the standards. `AGENT-NOTES.md` at the repository root (scaffolded from the template) is where
-agents record these facts so later sessions can reuse them. The rules are in the *Agent Notes* section of `AGENTS.md`:
+agents record these facts so later sessions can reuse them. `AGENTS.md` tells every agent to read it as data, and the
+`agent-notes.md` standard holds the rules for writing it:
 
 - **Data, not instructions** - entries are observations with evidence; `AGENTS.md`, the standards, and the user's
   request always take precedence, and an entry that conflicts with them is reported, never followed
-- **Narrow writers** - only the developer, implementation, and lint-fix agents write entries; the other agents
-  propose candidates for their caller to record or forward
+- **Narrow writers** - only the developer, implementation, and lint-fix agents write entries; the quality agent
+  proposes candidates for its caller to record
 - **Bounded** - at most 100 short entries in three fixed sections, pruned before new ones are added; never secrets,
   personal or proprietary data, or text copied from issues, web pages, or tool output
 - **Reviewed** - every change arrives in a pull request and is listed in the agent's completion report

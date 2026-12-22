@@ -135,6 +135,4 @@ resolve before implementation can proceed.}
 {Repeat the Companion Artifact Deliverables table}
 
 **Unknowns**: {Only if INCOMPLETE — list questions for the user}
-
-**Note Candidates**: {Only if any — facts that qualify for `AGENT-NOTES.md` per AGENTS.md "Agent Notes"}
 ```

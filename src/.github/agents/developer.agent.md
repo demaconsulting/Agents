@@ -27,8 +27,7 @@ Perform software development tasks by determining and applying appropriate stand
    (dotnet format, markdown, YAML) to the changed files before committing
 6. **Build and test** (code changes only): Run `pwsh ./build.ps1 -All` once the work is complete and
    confirm it passes - report FAILED if the build or any tests fail (iterate with `-Changed` before that)
-7. **Agent notes**: Record in `AGENT-NOTES.md` what this task had to discover the hard way, per AGENTS.md
-   "Agent Notes"
+7. **Agent notes**: Record in `AGENT-NOTES.md` what this task had to discover the hard way, per `agent-notes.md`
 8. **Generate completion report** per the AGENTS.md reporting requirements - save to
    `.agent-logs/{agent-name}-{subject}-{unique-id}.md` and return the summary to the caller
 

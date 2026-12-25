@@ -7,8 +7,10 @@
 # Tags: build-notes, code-quality, code-review, design, verification, user-guide, requirements.
 #
 # NOTE: build-notes through user-guide tests provide OTS evidence for PrintMark
-# and run before ReqStream. The requirements tests run after ReqStream and validate the
-# final outputs, but do not contribute to OTS requirements evidence.
+# and run before ReqStream. The requirements tests (Requirements and Trace Matrix PDFs) are also tests of the
+# PrintMark OTS requirement, so those two PDFs are built in two passes: a non-enforcing ReqStream run, PrintMark,
+# and FileAssert (`requirements` tag); then the enforcing ReqStream run (`--enforce`), a recompile of both PDFs, and
+# FileAssert again. See `repository-map.md` (Document Pipeline Notes) and DocDown's build.yaml.
 tests:
 
   # --- BUILD NOTES ---

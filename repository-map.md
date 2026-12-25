@@ -125,7 +125,7 @@ Agents release zip delivers it (extracted into the repository root) together wit
 ├── .versionmark.yaml              # Tool version tracking
 ├── .yamllint.yaml                 # YAML lint/fix rules (dotnet yamllint)
 ├── {ProjectName}.slnx             # C# solution file (optional)
-├── AGENT-NOTES.md                 # Facts agents discovered in this repository (maintained by the orchestrator agent)
+├── AGENT-NOTES.md                 # Facts agents discovered in this repository (entries managed by the orchestrator agent alone)
 ├── CMakeLists.txt                 # C++ root build file (optional)
 ├── build.ps1                      # Build solution and run tests; requires a scope (-All, -Changed, -Project)
 ├── fix.ps1                        # Auto-fix formatting; requires a scope (-All, -Changed, -Check); always exits 0
@@ -318,6 +318,22 @@ test/
 hierarchy. For design principles, naming conventions, and file-pattern guidance see
 the `reviewmark-usage.md` standard.
 
+# Document Pipeline Notes
+
+Each document collection is compiled with `printmark --strict` and validated by FileAssert. Two points apply to every
+repository built from this template:
+
+- **Requirements and Trace Matrix are built in two passes.** The PrintMark OTS requirement lists the FileAssert checks
+  of the `requirements` tag (the Requirements and Trace Matrix PDFs) as its tests, and that evidence exists only after
+  the PDFs are compiled. CI therefore runs a non-enforcing ReqStream run (reports and matrix), PrintMark for both
+  PDFs, and FileAssert (`requirements` tag), then the enforcing ReqStream run (`--enforce`), a recompile of both
+  PDFs, and FileAssert again. DocDown's `.github/workflows/build.yaml` ("pass 1" and "pass 2" steps) is the
+  reference. See the comments in `.fileassert.yaml`, `docs/requirements_doc/printmark.yaml`, and
+  `docs/requirements_report/printmark.yaml`.
+- **`--strict` exits 0 on Warnings.** Findings such as `PM0004` or `PM0007` are warnings that `--strict` does not
+  turn into a failure, so read the PrintMark output in the CI log. A literal `<Name>` or `[` in requirement text
+  (rendered into the Requirements document) must be put in backticks.
+
 # Conformance Checking
 
 When auditing a repository against this standard:
@@ -331,7 +347,8 @@ When auditing a repository against this standard:
   `docs/images/hero.svg` with `docs/images/render-hero.ps1` and commits it; a missing or stale PNG is a
   violation once the README shows the banner (`pwsh docs/images/render-hero.ps1 -Check`)
 - **`AGENT-NOTES.md`**: Compare only the title and section headings with the template's; the entries are repository
-  data maintained by the orchestrator agent, so never rewrite, reorder, or remove them during Sync or Recreate
+  data managed by the orchestrator agent alone, so never rewrite, reorder, or remove them during Sync or Recreate.
+  Scaffold may create the file from the template and Sync may restore a missing section heading, nothing more
 - **`bin/` and `obj/` folders**: Build outputs - not subject to conformance checking
 - **`scripts/ProjectScripts.psm1`**: Not provided by the template repository - the Agents release zip delivers it.
   Compare it byte-for-byte with the copy in the Agents release and never edit it; refresh it by extracting a newer

@@ -57,11 +57,12 @@ Do not add a diagram when it:
 
 - **Always commit the source** (`.svg`, `.mmd`, `.scad`, `.vl.json`, and any data it uses). The
   source is the maintainable artifact and is reviewed like code.
-- **In PrintMark documents, reference the source directly** (PrintMark 0.1.3 and later) and commit no
+- **In PrintMark documents, reference the source directly** and commit no
   render: PrintMark draws the picture during the build and keeps no cache. This is the default for
   every format: SVG (including compositions), Mermaid, PlantUML, Vega-Lite, MathML, and TeX (vector
   output), and PDF pages (`![x](f.pdf#page=2)`), Visio (`.vsdx`), PowerPoint (`.pptx`), and OpenSCAD
-  (`.scad`) (raster output). Keep such a source beside the document that uses it, or in
+  (`.scad`) (raster output). The consuming repository's pinned `printmark` is authoritative; confirm the specifics
+  with `dotnet printmark help markdown figures`. Keep such a source beside the document that uses it, or in
   `docs/images/`, with its embedded assets and data in that folder or below (list `docs/images` in
   the project's `resource-path` when it is not beside the document).
 - **Composite SVGs need no pre-flattening in a document**: PrintMark flattens them and reads their

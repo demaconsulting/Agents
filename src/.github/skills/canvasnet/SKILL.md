@@ -1,6 +1,6 @@
 ---
 name: canvasnet
-description: Create, render, and visually verify diagrams and figures (SVG, Mermaid, Vega-Lite, OpenSCAD) with the CanvasNet tool, including framed figures with callouts. PrintMark 0.1.3+ takes these sources (and PDF pages, Visio, PowerPoint, composite SVGs) as direct figure references, so use CanvasNet to author and check them, and to render PNGs for consumers outside PrintMark and committed images such as README banners. Use this when asked to draw, chart, or illustrate something for documentation, or when a diagram source in the repository needs to be updated or re-rendered.
+description: Create, render, and visually verify diagrams and figures (SVG, Mermaid, Vega-Lite, OpenSCAD) with the CanvasNet tool, including framed figures with callouts. PrintMark takes these sources (and PDF pages, Visio, PowerPoint, composite SVGs) as direct figure references, so use CanvasNet to author and check them, and to render PNGs for consumers outside PrintMark and committed images such as README banners. Use this when asked to draw, chart, or illustrate something for documentation, or when a diagram source in the repository needs to be updated or re-rendered.
 ---
 
 # CanvasNet Skill
@@ -93,7 +93,7 @@ variable, or a theme of an embedded picture.
 ## In PrintMark Documents
 
 Documents are compiled by PrintMark (see the `printmark` skill), which has CanvasNet built in. No
-filter, shim, or cache is involved (PrintMark 0.1.3 and later): a document draws a picture straight
+filter, shim, or cache is involved: a document draws a picture straight
 from its source, from either of two forms:
 
 - **A file referenced as an image**: `![Flow](flow.mmd)`, `![Sales](sales.vl.json)`,
@@ -106,7 +106,8 @@ from its source, from either of two forms:
 Sizes follow the image: `![Flow](flow.mmd){width=60% alt="..."}`. Read `printmark help markdown
 figures` for the size, alt text, fallback, page and slide selection, and diagnostic rules.
 
-What PrintMark embeds directly:
+What PrintMark embeds directly (the consuming repository's pinned `printmark` is authoritative; confirm
+the specifics with `dotnet printmark help markdown figures`):
 
 | Source (reference it directly) | Output |
 | --- | --- |

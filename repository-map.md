@@ -320,9 +320,13 @@ the `reviewmark-usage.md` standard.
 
 # Document Pipeline Notes
 
-Each document collection is compiled with `printmark --strict` and validated by FileAssert. Two points apply to every
+Each document collection is compiled with `printmark --strict` and validated by FileAssert. Three points apply to every
 repository built from this template:
 
+- **Every chapter must be listed.** PrintMark compiles only the files that a collection's `printmark.yaml` lists, so a
+  Markdown file added to the folder but not listed is silently missing from the PDF. The `doc-sets` check of
+  `lint.ps1` fails when a `.md` file under a collection folder (outside `generated/`) matches no `files` entry of
+  that project; only files declaring `printmark: 1` are projects.
 - **Requirements and Trace Matrix are built in two passes.** The PrintMark OTS requirement lists the FileAssert checks
   of the `requirements` tag (the Requirements and Trace Matrix PDFs) as its tests, and that evidence exists only after
   the PDFs are compiled. CI therefore runs a non-enforcing ReqStream run (reports and matrix), PrintMark for both

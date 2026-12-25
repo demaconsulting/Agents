@@ -1,6 +1,6 @@
 ---
 name: canvasnet
-description: Create, render, and visually verify diagrams and figures (SVG, Mermaid, Vega-Lite, OpenSCAD) with the CanvasNet tool, including framed figures with callouts and pictures in PrintMark documents. Use this when asked to draw, chart, or illustrate something for documentation, or when a diagram source in the repository needs to be updated or re-rendered.
+description: Create, render, and visually verify diagrams and figures (SVG, Mermaid, Vega-Lite, OpenSCAD) with the CanvasNet tool, including framed figures with callouts. PrintMark 0.1.3+ takes these sources (and PDF pages, Visio, PowerPoint, composite SVGs) as direct figure references, so use CanvasNet to author and check them, and to render PNGs for consumers outside PrintMark and committed images such as README banners. Use this when asked to draw, chart, or illustrate something for documentation, or when a diagram source in the repository needs to be updated or re-rendered.
 ---
 
 # CanvasNet Skill

@@ -143,7 +143,7 @@ if ($Changed) {
         $inputsChanged.lintmark = $toolManifest -or (Test-AnyMatch $files '\.md$|(^|/)\.lintmark\.yaml$|(^|/)\.editorconfig$')
 
         # Document sets: the Markdown chapters under docs/ and the printmark.yaml project files that list them
-        $inputsChanged['doc-sets'] = Test-AnyMatch $files '^docs/.*(\.md|/printmark\.yaml)$'
+        $inputsChanged['doc-sets'] = Test-AnyMatch $files '^docs/(.*\.md|(.*/)?printmark\.yaml)$'
 
         # ReqStream: the requirements tree
         $inputsChanged.reqstream = $toolManifest -or (Test-AnyMatch $files '^requirements\.yaml$|^docs/reqstream/')

@@ -66,6 +66,7 @@ $checks = [ordered]@{
     yamllint    = @{ Title = 'YAML';             Skip = 'no YAML files changed' }
     textlint    = @{ Title = 'spelling';         Skip = 'no spell-checked files changed' }
     lintmark    = @{ Title = 'markdown';         Skip = 'no Markdown files changed' }
+    'doc-sets'  = @{ Title = 'document sets';    Skip = 'no documentation chapters or printmark.yaml files changed' }
     reqstream   = @{ Title = 'reqstream';        Skip = 'no requirements files changed' }
     versionmark = @{ Title = 'versionmark';      Skip = '.versionmark.yaml not changed' }
     reviewmark  = @{ Title = 'reviewmark';       Skip = 'no reviewed files changed' }
@@ -140,6 +141,9 @@ if ($Changed) {
 
         # LintMark: Markdown files, .lintmark.yaml, and .editorconfig (LintMark reads both)
         $inputsChanged.lintmark = $toolManifest -or (Test-AnyMatch $files '\.md$|(^|/)\.lintmark\.yaml$|(^|/)\.editorconfig$')
+
+        # Document sets: the Markdown chapters under docs/ and the printmark.yaml project files that list them
+        $inputsChanged['doc-sets'] = Test-AnyMatch $files '^docs/.*(\.md|/printmark\.yaml)$'
 
         # ReqStream: the requirements tree
         $inputsChanged.reqstream = $toolManifest -or (Test-AnyMatch $files '^requirements\.yaml$|^docs/reqstream/')
@@ -243,6 +247,161 @@ if ($run.lintmark) {
     }
 } else {
     Write-Skipped 'lintmark'
+}
+
+# --- DOCUMENT-SET SECTION ---
+# Every documentation collection is a PrintMark project (docs/<collection>/printmark.yaml declaring 'printmark: 1').
+# PrintMark compiles only the files that project lists, so a chapter added to the folder but never listed is silently
+# missing from the PDF, while ReviewMark, ReqStream, and LintMark still read it and pass. This check fails when a
+# Markdown file under a collection folder (recursively, outside generated/ folders and outside a nested PrintMark
+# project) matches no entry of that project. The entries are the 'files' of every part, or the top-level 'files'
+# shorthand, written as one text, a block list, or a flow list ([a.md, b.md]), and may be patterns (*, ?, [...], **).
+# A native project has no include mechanism, and 'attachments' files are embedded, not compiled, so neither counts.
+# Other files named printmark.yaml (such as the ReqStream OTS requirements in docs/reqstream/ots/tools) do not
+# declare 'printmark: 1' and are not projects.
+
+function Get-PrintMarkContentEntries {
+    <#
+    .SYNOPSIS
+        Returns the content entries (top-level 'files' and the 'files' of every part) of a PrintMark project file.
+    .DESCRIPTION
+        A small line reader for the YAML subset that printmark.yaml files use (PrintMark forbids anchors, aliases,
+        and tags), so the check needs no YAML module. Comments are removed outside quotes first.
+    #>
+    param([string]$Path)
+
+    # Remove comments outside quotes, keeping the indentation
+    $lines = foreach ($raw in Get-Content -LiteralPath $Path) {
+        $quote = [char]0
+        $cut = $raw.Length
+        for ($i = 0; $i -lt $raw.Length; $i++) {
+            $ch = $raw[$i]
+            if ($quote -ne [char]0) { if ($ch -eq $quote) { $quote = [char]0 } }
+            elseif ($ch -eq '"' -or $ch -eq "'") { $quote = $ch }
+            elseif ($ch -eq '#' -and ($i -eq 0 -or [char]::IsWhiteSpace($raw[$i - 1]))) { $cut = $i; break }
+        }
+        $raw.Substring(0, $cut).TrimEnd()
+    }
+
+    $entries = [System.Collections.Generic.List[string]]::new()
+    $section = ''
+    for ($n = 0; $n -lt $lines.Count; $n++) {
+        $line = $lines[$n]
+        if ($line -match '^([^\s#-][^:]*):') { $section = $Matches[1].Trim() }
+        if ($section -notin @('files', 'parts')) { continue }
+
+        # Every 'files' key on the line (a part may be a flow map: - {id: x, files: [a.md], start: next})
+        foreach ($key in [regex]::Matches($line, '(?<![\w-])files\s*:')) {
+            $rest = $line.Substring($key.Index + $key.Length).Trim()
+            if ($rest.StartsWith('[')) {
+                # Flow list, possibly continued on the following lines; '[...]' inside an entry is a pattern class
+                $close = -1
+                while ($true) {
+                    $depth = 0
+                    $quote = [char]0
+                    for ($i = 0; $i -lt $rest.Length -and $close -lt 0; $i++) {
+                        $ch = $rest[$i]
+                        if ($quote -ne [char]0) { if ($ch -eq $quote) { $quote = [char]0 } }
+                        elseif ($ch -eq '"' -or $ch -eq "'") { $quote = $ch }
+                        elseif ($ch -eq '[') { $depth++ }
+                        elseif ($ch -eq ']') { $depth--; if ($depth -eq 0) { $close = $i } }
+                    }
+                    if ($close -ge 0 -or $n + 1 -ge $lines.Count) { break }
+                    $n++
+                    $rest += ' ' + $lines[$n].Trim()
+                }
+                $body = $close -ge 0 ? $rest.Substring(1, $close - 1) : $rest.Substring(1)
+                foreach ($item in [regex]::Matches($body, '\s*(?:"[^"]*"|''[^'']*''|(?:[^,\[]|\[[^\]]*\])+)')) {
+                    if ($item.Value.Trim()) { $entries.Add($item.Value.Trim()) }
+                }
+            } elseif ($rest) {
+                # One text; inside a flow map it ends at the next ',' or '}'
+                $inFlowMap = $line.Substring(0, $key.Index).Contains('{')
+                $value = $inFlowMap ? ($rest -split '[,}]')[0] : $rest
+                if ($value.Trim()) { $entries.Add($value.Trim()) }
+            } else {
+                # Block list: the '- ' lines indented at least as far as the key
+                $keyIndent = $key.Index
+                while ($n + 1 -lt $lines.Count) {
+                    $next = $lines[$n + 1]
+                    if (-not $next.Trim()) { $n++; continue }
+                    if ($next -notmatch '^(\s*)-\s+(.+)$' -or $Matches[1].Length -lt $keyIndent) { break }
+                    $entries.Add($Matches[2].Trim())
+                    $n++
+                }
+            }
+        }
+    }
+
+    # Remove quotes and a leading '${.}/' or './'
+    return @($entries | ForEach-Object {
+            ($_ -replace '^"(.*)"$', '$1' -replace "^'(.*)'$", '$1' -replace '^\$\{\.\}[\\/]', '' -replace '^\./', '') -replace '\\', '/'
+        })
+}
+
+function ConvertTo-PrintMarkPatternRegex {
+    <#
+    .SYNOPSIS
+        Converts a PrintMark 'files' pattern to an anchored regular expression over '/'-separated relative paths.
+    .DESCRIPTION
+        '**/' and '**' span folders; '*' and '?' stay within one folder; '[...]' is a character class.
+    #>
+    param([string]$Pattern)
+
+    $regex = ''
+    for ($i = 0; $i -lt $Pattern.Length; $i++) {
+        $ch = $Pattern[$i]
+        if ($ch -eq '*') {
+            if ($i + 1 -lt $Pattern.Length -and $Pattern[$i + 1] -eq '*') {
+                if ($i + 2 -lt $Pattern.Length -and $Pattern[$i + 2] -eq '/') { $regex += '(.*/)?'; $i += 2 }
+                else { $regex += '.*'; $i++ }
+            } else { $regex += '[^/]*' }
+        } elseif ($ch -eq '?') { $regex += '[^/]' }
+        elseif ($ch -eq '[' -and $Pattern.IndexOf(']', $i + 1) -gt $i + 1) {
+            $close = $Pattern.IndexOf(']', $i + 1)
+            $class = $Pattern.Substring($i + 1, $close - $i - 1) -replace '^!', '^'
+            $regex += "[$class]"
+            $i = $close
+        } else { $regex += [regex]::Escape([string]$ch) }
+    }
+    return "^$regex$"
+}
+
+if ($run['doc-sets']) {
+    Write-Host "Linting: document sets..."
+    $isGenerated = { param($p) ($p -replace '\\', '/') -match '(^|/)generated(/|$)' }
+    $projects = @(Get-ChildItem docs -Recurse -File -Filter printmark.yaml -ErrorAction SilentlyContinue |
+            Where-Object { -not (& $isGenerated $_.FullName) } |
+            Where-Object { (Get-Content -LiteralPath $_.FullName -Raw) -match '(?m)^printmark:\s*["'']?1["'']?\s*(#.*)?$' })
+    $projectFolders = @($projects | ForEach-Object { $_.DirectoryName })
+
+    foreach ($project in $projects) {
+        $folder = $project.DirectoryName
+        $projectPath = [System.IO.Path]::GetRelativePath((Get-Location).Path, $project.FullName) -replace '\\', '/'
+        $entries = Get-PrintMarkContentEntries $project.FullName
+        $literals = @($entries | Where-Object { $_ -notmatch '[*?\[]' } |
+                ForEach-Object { [System.IO.Path]::GetFullPath((Join-Path $folder $_)) })
+        $patterns = @($entries | Where-Object { $_ -match '[*?\[]' } | ForEach-Object { ConvertTo-PrintMarkPatternRegex $_ })
+
+        # The chapters of this project: Markdown files below its folder, outside generated/ and nested projects
+        $nestedPrefixes = @($projectFolders |
+                Where-Object { $_.StartsWith($folder + [System.IO.Path]::DirectorySeparatorChar) } |
+                ForEach-Object { ([System.IO.Path]::GetRelativePath($folder, $_) -replace '\\', '/') + '/' })
+        foreach ($chapter in Get-ChildItem -LiteralPath $folder -Recurse -File -Filter *.md -ErrorAction SilentlyContinue) {
+            $relative = [System.IO.Path]::GetRelativePath($folder, $chapter.FullName) -replace '\\', '/'
+            if (& $isGenerated $relative) { continue }
+            if (@($nestedPrefixes | Where-Object { $relative.StartsWith($_) }).Count -gt 0) { continue }
+            $listed = ($literals -contains $chapter.FullName) -or
+                @($patterns | Where-Object { $relative -match $_ }).Count -gt 0
+            if (-not $listed) {
+                $chapterPath = [System.IO.Path]::GetRelativePath((Get-Location).Path, $chapter.FullName) -replace '\\', '/'
+                Write-Host "document-set: $chapterPath is not listed in $projectPath, so PrintMark leaves it out of the PDF"
+                $lintError = $true
+            }
+        }
+    }
+} else {
+    Write-Skipped 'doc-sets'
 }
 
 # [PROJECT-SPECIFIC] Add additional lint checks here.

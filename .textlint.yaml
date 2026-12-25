@@ -52,6 +52,7 @@ words:
   - slnx
   - thirdparty
   - venv
+  - Visio
   - yamlfix
 
 ignorePaths:

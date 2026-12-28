@@ -261,7 +261,8 @@ if ($run.yamllint) {
     $yamlFiles = $fixFiles.yamllint
     if ($yamlFiles.Count -gt 0) { Write-Host "Fixing: YAML ($($yamlFiles.Count) changed files)..." }
     else { Write-Host "Fixing: YAML..." }
-    dotnet tool restore > $null 2>&1
+    $toolRestoreOutput = dotnet tool restore 2>&1
+    if ($LASTEXITCODE -ne 0) { $toolRestoreOutput | Write-Host }
     if ($LASTEXITCODE -eq 0) {
         if ($yamlFiles.Count -eq 0) {
             dotnet yamllint --fix . > $null 2>&1
@@ -281,7 +282,8 @@ if ($run.lintmark) {
     $markdownFiles = $fixFiles.lintmark
     if ($markdownFiles.Count -gt 0) { Write-Host "Fixing: markdown ($($markdownFiles.Count) changed files)..." }
     else { Write-Host "Fixing: markdown..." }
-    dotnet tool restore > $null 2>&1
+    $toolRestoreOutput = dotnet tool restore 2>&1
+    if ($LASTEXITCODE -ne 0) { $toolRestoreOutput | Write-Host }
     if ($LASTEXITCODE -eq 0) {
         if ($markdownFiles.Count -gt 0) {
             for ($i = 0; $i -lt $markdownFiles.Count; $i += $batchSize) {

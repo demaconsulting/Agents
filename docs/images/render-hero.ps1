@@ -37,8 +37,9 @@ $committed = 'docs/images/hero.png'
 
 Push-Location $repo
 try {
-    dotnet tool restore | Out-Null
+    $restoreOutput = dotnet tool restore 2>&1
     if ($LASTEXITCODE -ne 0) {
+        $restoreOutput | Write-Host
         throw "dotnet tool restore failed with exit code $LASTEXITCODE"
     }
 

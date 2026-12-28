@@ -162,7 +162,8 @@ if ($DryRun) {
 # problems it cannot fix are reported by lint.ps1, so its output is not repeated here.
 if ($run.yamllint) {
     Write-Host "Fixing: YAML..."
-    dotnet tool restore > $null 2>&1
+    $toolRestoreOutput = dotnet tool restore 2>&1
+    if ($LASTEXITCODE -ne 0) { $toolRestoreOutput | Write-Host }
     if ($LASTEXITCODE -eq 0) {
         dotnet yamllint --fix . > $null 2>&1
     }
@@ -174,7 +175,8 @@ if ($run.yamllint) {
 # Restores dotnet tools, then lets LintMark fix the markdown files in place.
 if ($run.lintmark) {
     Write-Host "Fixing: markdown..."
-    dotnet tool restore > $null 2>&1
+    $toolRestoreOutput = dotnet tool restore 2>&1
+    if ($LASTEXITCODE -ne 0) { $toolRestoreOutput | Write-Host }
     if ($LASTEXITCODE -eq 0) {
         dotnet lintmark --fix 2>$null
     }

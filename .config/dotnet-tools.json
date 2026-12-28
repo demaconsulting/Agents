@@ -3,13 +3,13 @@
   "isRoot": true,
   "tools": {
     "demaconsulting.printmark.tool": {
-      "version": "0.1.7",
+      "version": "0.1.9",
       "commands": [
         "printmark"
       ]
     },
     "demaconsulting.buildmark": {
-      "version": "2.0.1",
+      "version": "2.1.1",
       "commands": [
         "buildmark"
       ]
@@ -21,25 +21,25 @@
       ]
     },
     "demaconsulting.versionmark": {
-      "version": "2.0.1",
+      "version": "2.1.1",
       "commands": [
         "versionmark"
       ]
     },
     "demaconsulting.textlint.tool": {
-      "version": "0.1.1",
+      "version": "0.2.1",
       "commands": [
         "textlint"
       ]
     },
     "demaconsulting.lintmark": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "commands": [
         "lintmark"
       ]
     },
     "demaconsulting.yamllint.tool": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "commands": [
         "yamllint"
       ]

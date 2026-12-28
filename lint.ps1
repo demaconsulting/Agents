@@ -172,8 +172,8 @@ $lintError = $false
 $skipDotnetTools = $true
 if ($run.yamllint -or $run.textlint -or $run.lintmark) {
     $skipDotnetTools = $false
-    dotnet tool restore > $null
-    if ($LASTEXITCODE -ne 0) { $lintError = $true; $skipDotnetTools = $true }
+    $toolRestoreOutput = dotnet tool restore 2>&1
+    if ($LASTEXITCODE -ne 0) { $toolRestoreOutput | Write-Host; $lintError = $true; $skipDotnetTools = $true }
 }
 
 # --- YAML SECTION ---

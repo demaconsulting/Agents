@@ -94,7 +94,8 @@ dash-separated IDs. Examples covering all three forms:
   - Verified by integration tests proving the functionality used (unless vendor evidence such as
     published compliance reports suffices), one test file per item in a fixed repo-level project:
     `test/OtsSoftwareTests/` (C#) or `test/ots_software_tests/` (Python/other) — never prefixed
-    with a system or project name
+    with a system or project name; tests prove behavior, never one version number (see Package References in
+    `csharp-language.md`)
   - Artifacts: `docs/reqstream/ots/{ots-name}.yaml`, `docs/design/ots/{ots-name}.md`
     (integration/usage design), `docs/verification/ots/{ots-name}.md`
   - System design documentation records which runtime OTS items each system depends on

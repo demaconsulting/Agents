@@ -58,6 +58,22 @@ Key qualities demonstrated above:
   `coding-principles.md`, separating logical steps so reviewers can verify each
   step against design intent
 
+# Package References
+
+- **Plain versions by default**: reference packages with a plain version, `Version="x.y.z"` (a minimum version),
+  so Dependabot can update them
+- **The nuclear option**: an exact pin `[x.y.z]` or a version range is allowed only with a comment right beside
+  the reference stating the specific reason; without one it is a defect:
+
+  ```xml
+  <!-- I'm purposefully pinning this to 2.1.0 because 2.2.0 changed the wire format our peers rely on -->
+  <PackageReference Include="Example.Wire" Version="[2.1.0]" />
+  ```
+
+- **No hidden enforcement**: never write requirements, tests, OTS evidence, or package checks that enforce or
+  hard-code a dependency's version; OTS verification checks the package's identity and behavior, not one
+  version number
+
 # Code Formatting
 
 - **Format entire solution**: `dotnet format`
@@ -69,3 +85,4 @@ Key qualities demonstrated above:
 - [ ] Zero compiler warnings (`TreatWarningsAsErrors=true`)
 - [ ] XmlDoc documentation complete on all members (public, internal, protected, private)
 - [ ] `dotnet format` applied (run `pwsh ./fix.ps1 -Changed`)
+- [ ] Package references use plain versions; any exact pin or range has a stated reason beside it

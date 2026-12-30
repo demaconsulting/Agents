@@ -58,6 +58,29 @@ Key qualities demonstrated above:
   `coding-principles.md`, separating logical steps so reviewers can verify each
   step against design intent
 
+# Package References
+
+- **Plain versions**: NuGet references (`PackageReference`, `PackageVersion`, and the like) use a plain version,
+  `Version="x.y.z"` (a minimum version), never an exact pin or a range, so Dependabot can update them
+- **Exceptions**: an exact pin `[x.y.z]` or a version range is allowed only with a comment right beside the
+  reference giving the concrete reason (the failure or requirement that forces it); without one it is a defect.
+  "The OTS review evidence names a version" is not a reason: update the evidence or test instead.
+
+  ```xml
+  <!-- I'm purposefully pinning this to 2.1.0 because 2.2.0 changed the wire format our peers rely on -->
+  <PackageReference Include="Example.Wire" Version="[2.1.0]" />
+  ```
+
+- **No version enforcement**: never write tests, requirements, OTS evidence, or package checks (for example
+  `.fileassert.yaml` assertions on a packed `.nuspec`) that enforce one exact dependency version; OTS
+  verification checks the package's identity and behavior, not a version number
+- **`SbomMarkConclude`**: omit `Version` on an item guarded by `Declared`, because the `Declared` guard
+  (SBM3049 when the package stops declaring that license) is the re-review trigger. Only a package that declares
+  a license file or URL instead of an SPDX expression keeps a `Version` range covering the current major version
+  (for example `[3.0.0, 4.0.0)`), with a comment that a new major version needs a license re-review.
+- **Dependabot**: configure one Dependabot update stream per ecosystem, with one grouped pull request; a fuzz
+  harness outside the solution is covered by that same NuGet stream, not a second entry
+
 # Code Formatting
 
 - **Format entire solution**: `dotnet format`
@@ -69,3 +92,6 @@ Key qualities demonstrated above:
 - [ ] Zero compiler warnings (`TreatWarningsAsErrors=true`)
 - [ ] XmlDoc documentation complete on all members (public, internal, protected, private)
 - [ ] `dotnet format` applied (run `pwsh ./fix.ps1 -Changed`)
+- [ ] Package references use plain versions; any exact pin or range has a stated reason beside it
+- [ ] No test, requirement, or package check enforces one exact dependency version
+- [ ] `SbomMarkConclude` items follow the rule above; one NuGet Dependabot stream, including fuzz harnesses
